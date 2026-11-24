@@ -40,4 +40,4 @@ and turn the best one into a small service with logging:
 ### Detector 1 - rolling z-score (1-day past window)
 - OPerating point on history: **k = 5.5** -> detects the sharp crahs (15-16 Dec) with 0 false alarms/week but misses the slow drift (9-10 Dec).
 - Why: the rolling mean follows a slow drift, so z stays around -2. The z-score sees sudden changes, not gradual ones.
-- Alert fire about half a day after the crash widnow opens (detection delay).
+- Alert fire about half a day after the crash widnow opens (detection delay). This is normal because the temperature first slides down gradually for many hours, and then collapses. Only when the collapse happens does the z-score goes below -5.5 threshold. In the history data this corresponds to 2 hours and 45 minutes.
