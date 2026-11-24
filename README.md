@@ -32,12 +32,15 @@ and turn the best one into a small service with logging:
 - Accuracy is misleading: a detector that never alarms scores ~90% here. Instead we will use detections, false alarms per week, delay, precision and recall as metrics.
 
 ## Data issues
-- On 2014-01-07 the clock stepped back one hour (2:00 - 2:55 making it repeat the same 12 rows with different values). For this I decided to keep the first occurance and discard the repeated ones since ti is 12 rows out of 22609. I also checked that the series is then strictly 5-minute spaced.
+- On 2014-01-07 the clock stepped back one hour (02:00–02:55 repeated: the same 12 timestamps appear twice, with different values). I decided to keep the first occurrence and discard the repeated rows, since it is 12 rows out of 22,695. I also checked that the series is then strictly 5-minute spaced.
 - The crash-like drop around 2014-02-03 is not labelled; detectors that flag it are charged a false alarm.
 
 ## Results
 
-### Detector 1 - rolling z-score (1-day past window)
-- OPerating point on history: **k = 5.5** -> detects the sharp crahs (15-16 Dec) with 0 false alarms/week but misses the slow drift (9-10 Dec).
-- Why: the rolling mean follows a slow drift, so z stays around -2. The z-score sees sudden changes, not gradual ones.
-- Alert fire about half a day after the crash widnow opens (detection delay). This is normal because the temperature first slides down gradually for many hours, and then collapses. Only when the collapse happens does the z-score goes below -5.5 threshold. In the history data this corresponds to 2 hours and 45 minutes.
+### Detector 1 — rolling z-score (1-day past window)
+
+![Rolling z-score on history at k = 5.5](figures/zscore_history.png)
+
+- Operating point on history: **k = 5.5** → detects the sharp crash (15–16 Dec) with 0 false alarms/week but misses the slow drift (9–10 Dec).
+- Why: the rolling mean follows a slow drift, so z stays around −2. The z-score sees sudden changes, not gradual ones.
+- Alerts fire about half a day after the crash window opens (detection delay). This is normal because the temperature first slides down gradually for many hours, and then collapses. Only when the collapse happens does the z-score go below the −5.5 threshold. In the history data this corresponds to 2 hours and 45 minutes.
