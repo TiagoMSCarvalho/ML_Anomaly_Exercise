@@ -10,12 +10,12 @@ LABELS_KEY = "realKnownCause/machine_temperature_system_failure.csv"
 
 def load_data(path = DATA_PATH):
     # Load csv and drop duplicates
-    df = pd.read_csv(path, parse_dates = ["timestamp"]) #converts to datetime
-    df = df.drop_duplicates(subset = "timestamp", keep = "first").reset_index(drop = True)
+    df = pd.read_csv(path, parse_dates=["timestamp"])
+    df = df.drop_duplicates(subset="timestamp", keep="first").reset_index(drop=True)
 
     #Sanity Checks from notebook
-    assert df(["timestamp"]).is_monotic_increasing
-    assert df(["timestamp"].diff().dropna() == pd.Timedelta("5min")).all()
+    assert df["timestamp"].is_monotonic_increasing
+    assert (df["timestamp"].diff().dropna() == pd.Timedelta("5min")).all()
 
     return df.rename(columns={"timestamp": "Timestamp", "value": "Temperature"})
 
