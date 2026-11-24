@@ -43,4 +43,4 @@ and turn the best one into a small service with logging:
 
 - Operating point on history: **k = 5.5** → detects the sharp crash (15–16 Dec) with 0 false alarms/week but misses the slow drift (9–10 Dec).
 - Why: the rolling mean follows a slow drift, so z stays around −2. The z-score sees sudden changes, not gradual ones.
-- Alerts fire about half a day after the crash window opens (detection delay). This is normal because the temperature first slides down gradually for many hours, and then collapses. Only when the collapse happens does the z-score go below the −5.5 threshold. In the history data this corresponds to 2 hours and 45 minutes.
+- Detection delay: the first alert fires **2 h 45 min** after the crash window opens. The temperature first slides down gradually for several hours and then collapses; only when the collapse happens does the z-score go below the −5.5 threshold.
