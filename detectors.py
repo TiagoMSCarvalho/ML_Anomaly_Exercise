@@ -42,3 +42,25 @@ def kalman_random_walk(x, Q, R, P0= 100.0):
         P = (1 - K) * P_pred
 
     return pd.Series(nis, index = x.index)
+
+def iforest_features(x, window = 288):
+    """
+    Isolation Forest scores each row independently and has no notion of time,
+    so we need to give it the time context as features. We only use past data.
+    
+    inputs: 
+        x - raw temperature series
+        window = 288 -> lookback used to compute the rolling features"""
+
+    r = x.rolling(window)
+    m = r.mean().shift(1)
+    s = r.std(ddof = 0).shift(1)
+
+    #Features for each row calculated from past data
+    return pd.DataFrame({
+        "value": x,
+        "roll_mean": m,
+        "roll_std": s,
+        "diff": x.diff(),# change since previous sample
+        "dev": x - m, # deviation from the past mean
+    })
